@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Babu 🥺</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: linear-gradient(135deg, #fff0f5 0%, #ffe0ec 50%, #ffd6e7 100%); min-height: 100vh; font-family: 'Nunito', sans-serif; }
+.screen { display: none; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; text-align: center; position: relative; overflow: hidden; }
+.screen.active { display: flex; }
+.floating-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 0; }
+.heart-float { position: absolute; font-size: 1.5rem; animation: floatUp 4s ease-in infinite; opacity: 0; }
+@keyframes floatUp { 0% { transform: translateY(100vh) rotate(0deg); opacity: 0.8; } 100% { transform: translateY(-120px) rotate(20deg); opacity: 0; } }
+.content { position: relative; z-index: 1; }
+.main-title { font-family: 'Baloo 2', cursive; font-size: 5.5rem; font-weight: 800; color: #e91e8c; text-shadow: 3px 3px 0px #ff69b4; animation: pulse 1.5s ease-in-out infinite; line-height: 1.1; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.sub-text { font-size: 1.2rem; color: #c2185b; margin-top: 0.6rem; }
+.question-text { font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 600; color: #ad1457; margin-bottom: 2rem; line-height: 1.4; max-width: 500px; }
+.yes-btn { font-family: 'Baloo 2', cursive; font-size: 1.4rem; font-weight: 700; background: #e91e8c; color: white; border: none; padding: 0.8rem 2.5rem; border-radius: 50px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(233,30,140,0.4); }
+.yes-btn:hover { transform: scale(1.05); }
+.no-btn { font-family: 'Baloo 2', cursive; font-size: 1.4rem; font-weight: 700; background: white; color: #e91e8c; border: 2px solid #e91e8c; padding: 0.8rem 2.5rem; border-radius: 50px; cursor: pointer; transition: all 0.2s ease; }
+.btn-row { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; min-height: 60px; }
+.happy-text { font-family: 'Nunito', sans-serif; font-size: 1.15rem; font-weight: 600; color: #c2185b; line-height: 1.8; max-width: 560px; background: white; padding: 1.5rem 2rem; border-radius: 20px; border: 2px solid #f48fb1; box-shadow: 0 4px 20px rgba(233,30,140,0.15); margin-top: 1.5rem; }
+.big-emoji { font-size: 4rem; margin: 0.5rem 0; animation: bounce 0.8s ease infinite; }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.stage-emoji { font-size: 3.5rem; margin-bottom: 0.5rem; animation: wiggle 1s ease-in-out infinite; }
+@keyframes wiggle { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+.continue-btn { margin-top: 2rem; font-family: 'Baloo 2', cursive; font-size: 1.2rem; font-weight: 700; background: transparent; color: #e91e8c; border: 2px solid #e91e8c; padding: 0.6rem 2rem; border-radius: 50px; cursor: pointer; }
+.confetti-piece { position: fixed; pointer-events: none; animation: confettiFall linear forwards; z-index: 9999; border-radius: 2px; }
+@keyframes confettiFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+.insta-bar { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; background: white; border: 1.5px solid #f48fb1; border-radius: 30px; padding: 8px 18px; z-index: 999; box-shadow: 0 2px 12px rgba(233,30,140,0.15); text-decoration: none; }
+.insta-bar svg { width: 22px; height: 22px; }
+.insta-bar span { font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 700; background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.no-btn-float { position: fixed; z-index: 9998; }
+</style>
+</head>
+<body>
+
+<div class="floating-hearts" id="heartsGlobal"></div>
+
+<a class="insta-bar" href="https://instagram.com/balwanii_karan" target="_blank">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" style="stop-color:#f09433"/>
+        <stop offset="25%" style="stop-color:#e6683c"/>
+        <stop offset="50%" style="stop-color:#dc2743"/>
+        <stop offset="75%" style="stop-color:#cc2366"/>
+        <stop offset="100%" style="stop-color:#bc1888"/>
+      </linearGradient>
+    </defs>
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="url(#ig)" stroke-width="2" fill="none"/>
+    <circle cx="12" cy="12" r="4" stroke="url(#ig)" stroke-width="2" fill="none"/>
+    <circle cx="17.5" cy="6.5" r="1.2" fill="url(#ig)"/>
+  </svg>
+  <span>balwanii_karan</span>
+</a>
+
+<div id="s1" class="screen active">
+  <div class="content">
+    <div class="stage-emoji">🥺</div>
+    <div class="main-title">Babu</div>
+    <div class="sub-text">Ek second ruk... 👀</div>
+    <button class="continue-btn" onclick="goToStage2()">Aage chalo ➡️</button>
+  </div>
+</div>
+
+<div id="s2" class="screen">
+  <div class="content">
+    <div style="font-size:3.5rem; margin-bottom:1rem;">💕</div>
+    <div class="question-text">Babu... tu mujhse pyaar karti hai ya nhi? 🥺</div>
+    <div class="btn-row" id="btnRow">
+      <button class="yes-btn" onclick="goToStage4()">Haan 💖</button>
+      <button class="no-btn" id="noBtn2" onmouseover="moveNoButton(this)" onclick="noClick2()">Nahi 😐</button>
+    </div>
+  </div>
+</div>
+
+<div id="s3" class="screen">
+  <div class="content">
+    <div class="stage-emoji">😢</div>
+    <div class="question-text" style="font-size:2.2rem;">Babu maan jao na please... 🙏</div>
+    <div class="btn-row" id="btnRow3">
+      <button class="yes-btn" onclick="goToStage4()">Theek hai 💖</button>
+      <button class="no-btn" id="noBtn3" onmouseover="moveNoButton(this)" onclick="noClick3()">Nahi 😤</button>
+    </div>
+  </div>
+</div>
+
+<div id="s4" class="screen">
+  <div class="content">
+    <div class="big-emoji">🎉</div>
+    <div class="main-title" style="font-size:3rem;">Jaanta tha!!</div>
+    <div class="happy-text">
+      ARRE BABU!! Dekh liya na?! Mera dil pehle se jaanta tha tu haan bolegi! Main toh kehta tha na — 'babu babu' — aur tu sun nahi rahi thi! Ab aa ja mere paas, tera haath thamne ke liye main taiyaar hun! Joot nahi marunga, chaat nahi marunga — bas pyaar karunga! Tu meri baby, main tera superstar — hamari jodi toh bhagwan ne banayi hai! Koi nahi toda sakta humein — na duniya, na zamana, na tera wifi password jo tune abhi tak nahi bataya! ❤️😂🎉
+    </div>
+  </div>
+</div>
+
+<audio id="a1" src="data:audio/mp4;base64,AAAAHGZ0eXBpc29tAAACAGlzb21pc28ybXA0MQAAAIB1dWlk8n2zBMZ3QNG45fb+d0/241RoaXMgaXMgYSB0ZXN0IGJveCwgcGxlYXNlIGlnbm9yZS4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACGZyZWUABGRkbWRhdCERRQAUUAFG//EKWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaXfsiFLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS8IRFFABRQAUb/8QpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpd+yIUtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLwhEUUAFFABRv/xClpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWl37IhS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0vCERRQAUUAFG//EKWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaXfsiFLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS/IRFFABRQAUb/8QpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpd+yIUtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLwhEUUAFFABRv/xClpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWl37IhS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0vCERRQAUUAFG//EKWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaXfsiFLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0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..."></audio>
+
+<script>
+// Logic to handle screen switching
+function goToStage2() {
+  document.getElementById('s1').classList.remove('active');
+  document.getElementById('s2').classList.add('active');
+}
+
+function goToStage3() {
+  document.getElementById('s2').classList.remove('active');
+  document.getElementById('s3').classList.add('active');
+}
+
+function goToStage4() {
+  document.getElementById('s2').classList.remove('active');
+  document.getElementById('s3').classList.remove('active');
+  document.getElementById('s4').classList.add('active');
+  createConfetti();
+}
+
+// Logic for clicking the "Nahi" buttons (forces them to stage 3 if they manage to click it)
+function noClick2() {
+  goToStage3();
+}
+
+function noClick3() {
+  alert("Arre maan jao na babu! Please 🥺");
+}
+
+// Trick function to make the "Nahi" buttons move away when hovered
+function moveNoButton(btn) {
+  // Turn the button into a floating absolute element if it isn't already
+  btn.style.position = 'fixed';
+  
+  // Calculate a random location on the screen
+  const padding = 100;
+  const randomX = Math.random() * (window.innerWidth - padding * 2) + padding;
+  const randomY = Math.random() * (window.innerHeight - padding * 2) + padding;
+  
+  btn.style.left = randomX + 'px';
+  btn.style.top = randomY + 'px';
+}
+
+// Decorative floating background hearts
+function generateBackgroundHearts() {
+  const container = document.getElementById('heartsGlobal');
+  const heartEmojis = ['❤️', '💖', '💕', '🌸', '✨'];
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart-float';
+    heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+    heart.style.fontSize = (Math.random() * 1 + 1) + 'rem';
+    container.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 400);
+}
+
+// Confetti effect for the final stage celebration
+function createConfetti() {
+  const colors = ['#e91e8c', '#ff69b4', '#ffb6c1', '#ffc0cb', '#ffffff'];
+  for (let i = 0; i < 100; i++) {
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti-piece';
+    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.left = Math.random() * 100 + 'vw';
+    confetti.style.width = Math.random() * 8 + 6 + 'px';
+    confetti.style.height = Math.random() * 15 + 8 + 'px';
+    confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+    confetti.style.animationDelay = Math.random() * 1 + 's';
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 4000);
+  }
+}
+
+// Run background hearts on load
+window.onload = generateBackgroundHearts;
+</script>
+
+</body>
+</html>
